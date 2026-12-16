@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Capacitación — Instalación A/C SINSA &amp; MAESTROS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F6F8F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0F4F6;
+      --border: #DDE4E8;
+      --border-strong: #C4D0D7;
+      --ink: #003841;
+      --ink-body: #254147;
+      --ink-muted: #5A7178;
+      --green: #368A01;
+      --green-soft: #ECF6E5;
+      --green-border: #B6DDA0;
+      --orange: #DD6301;
+      --orange-soft: #FFF3E8;
+      --orange-border: #F8C99E;
+      --red: #C81E1E;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rail-w: 268px;
+      --header-h: 72px;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(0, 56, 65, 0.06), 0 1px 2px rgba(0, 56, 65, 0.04);
+      --shadow-md: 0 6px 20px rgba(0, 56, 65, 0.07);
+      --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--rail-w) 1fr;
+      grid-template-rows: var(--header-h) 1fr;
+      min-height: 100vh;
+    }
+
+    .app-shell.rail-collapsed {
+      grid-template-columns: 0px 1fr;
+    }
+
+    /* Top Header */
+    .topbar {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-lockup img.logo-sinsa { height: 34px; width: auto; object-fit: contain; }
+    .brand-lockup img.logo-maestros { height: 34px; width: auto; object-fit: contain; }
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .training-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: var(--orange);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-arrow-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .nav-arrow-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+    .nav-arrow-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .nav-arrow-btn.primary:hover:not(:disabled) {
+      background: #004E5A;
+    }
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Left Rail */
+    .sidebar {
+      grid-column: 1;
+      grid-row: 2;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: padding 0.2s, opacity 0.2s;
+    }
+
+    .app-shell.rail-collapsed .sidebar {
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      border-right: none;
+    }
+
+    .rail-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 0 10px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background: var(--bg-subtle);
+    }
+    .nav-item.active {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--ink);
+    }
+
+    .nav-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-item.active .nav-num {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .nav-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .nav-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .rail-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-seal-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .rail-seal-box img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .rail-seal-box div {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+    .rail-seal-box strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .kbd-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding: 0 4px;
+    }
+    .kbd-hint kbd {
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    /* Main Stage */
+    .main-stage {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 26px 32px 44px;
+      overflow-y: auto;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slide-panel {
+      display: none;
+      animation: fadeSlide 0.2s ease-out;
+    }
+    .slide-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .slide-sub {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      margin-top: 5px;
+      max-width: 820px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-asym {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+    }
+
+    /* Module 1: Visual Process Flow + Swimlane + Interactive Inspector */
+    .process-board {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .swimlane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .swimlane-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .swimlane-tag .lane-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .swimlane-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .store-flow {
+      display: grid;
+      grid-template-columns: 1.42fr 24px 0.96fr 24px 0.96fr 24px 1.42fr;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--border-strong);
+      font-size: 18px;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .p-node {
+      text-align: left;
+      font-family: var(--font-body);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+    .p-node:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* High-prominence hero nodes (Steps 1 & 4) */
+    .p-node.is-hero-green {
+      border-color: var(--green-border);
+      border-top: 5px solid var(--green);
+      background: linear-gradient(180deg, #F8FCF5 0%, #FFFFFF 45%);
+    }
+    .p-node.is-hero-teal {
+      border-color: #B4D3D9;
+      border-top: 5px solid var(--ink);
+      background: linear-gradient(180deg, #F2F8F9 0%, #FFFFFF 45%);
+    }
+
+    /* Medium-prominence nodes (Steps 2 & 3) */
+    .p-node.is-mid {
+      border-color: var(--orange-border);
+      border-top: 3px solid var(--orange);
+      background: #FFFFFF;
+    }
+
+    /* Active selected state */
+    .p-node.active-step {
+      box-shadow: 0 0 0 3px rgba(54, 138, 1, 0.22), var(--shadow-md);
+      border-color: var(--green);
+    }
+    .p-node.is-hero-teal.active-step {
+      box-shadow: 0 0 0 3px rgba(0, 56, 65, 0.20), var(--shadow-md);
+      border-color: var(--ink);
+    }
+    .p-node.is-mid.active-step {
+      box-shadow: 0 0 0 3px rgba(221, 99, 1, 0.20), var(--shadow-md);
+      border-color: var(--orange);
+    }
+
+    .p-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .p-step-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+    .p-node.is-hero-green .p-step-pill { background: var(--green); color: #FFFFFF; }
+    .p-node.is-hero-teal .p-step-pill { background: var(--ink); color: #FFFFFF; }
+    .p-node.is-mid .p-step-pill { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-border); }
+
+    .p-star {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .p-node.is-hero-teal .p-star { color: var(--ink); background: #E4F0F2; }
+
+    .p-node-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .p-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+    .p-node.is-hero-green .p-icon { background: var(--green-soft); color: var(--green); }
+    .p-node.is-hero-teal .p-icon { background: #E4F0F2; color: var(--ink); }
+    .p-node.is-mid .p-icon { background: var(--orange-soft); color: var(--orange); width: 30px; height: 30px; }
+
+    .p-node-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .p-node.is-mid .p-node-title { font-size: 14.5px; }
+    .p-node-role {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .p-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .p-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .p-chip.is-check {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .p-chip.is-orange {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      color: var(--orange);
+    }
+
+    /* Low-prominence MAESTROS handoff strip (Steps 5 & 6) */
+    .maestros-handoff {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .handoff-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .maestros-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .p-low-btn {
+      flex: 1;
+      min-width: 240px;
+      text-align: left;
+      font-family: var(--font-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .p-low-btn:hover { background: #E8EFF2; border-color: var(--border-strong); }
+    .p-low-btn.active-step {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(0, 56, 65, 0.14);
+    }
+    .p-low-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+    }
+    .p-low-btn strong { font-size: 12.8px; color: var(--ink); display: block; line-height: 1.2; }
+    .p-low-btn span { font-size: 11.5px; color: var(--ink-muted); display: block; }
+
+    /* Interactive Step Inspector */
+    .inspector-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .inspector-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inspector-title-wrap h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .inspector-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-step-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-step-btn:hover:not(:disabled) { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .mini-step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .action-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .action-tiles.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .action-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+    }
+    .action-tile .at-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+    .action-tile .at-ico { font-size: 16px; line-height: 1; }
+    .action-tile strong {
+      font-size: 13.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .action-tile p {
+      font-size: 12.6px;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+    .action-tile code {
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .golden-rule {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .golden-rule.is-orange { background: var(--orange-soft); border-color: var(--orange-border); }
+    .golden-rule.is-teal { background: #E9F3F5; border-color: #B4D3D9; }
+
+    /* KPI Compare Cards */
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--ink);
+    }
+    .kpi-card.is-warn { border-top-color: var(--orange); }
+    .kpi-card.is-good { border-top-color: var(--green); }
+    .kpi-card.is-teal { border-top-color: var(--ink); }
+
+    .kpi-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-card.is-good .kpi-value { color: var(--green); }
+    .kpi-card.is-warn .kpi-value { color: var(--orange); }
+
+    .kpi-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-body);
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Reality vs Standard Comparison Cards */
+    .compare-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-box.is-std {
+      border-color: var(--green-border);
+      background: #FAFEF8;
+    }
+    .compare-box h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+      margin: 6px 0 6px;
+    }
+    .compare-box p {
+      font-size: 13.8px;
+      color: var(--ink-body);
+    }
+
+    /* Route Diagram Box */
+    .route-diagram-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .route-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-body);
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Callout Banners */
+    .callout {
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      font-size: 13.8px;
+    }
+    .callout-icon {
+      font-size: 19px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .callout.is-orange { background: var(--orange-soft); border-color: var(--orange-border); }
+    .callout.is-green { background: var(--green-soft); border-color: var(--green-border); }
+    .callout.is-red { background: var(--red-soft); border-color: var(--red-border); }
+    .callout.is-teal { background: #E9F3F5; border-color: #B4D3D9; }
+    .callout strong { color: var(--ink); }
+
+    /* Invoice Metadata & Audit Table */
+    .invoice-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .meta-pair span { color: var(--ink-muted); }
+    .meta-pair strong { color: var(--ink); font-family: var(--font-mono); font-size: 13px; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-body);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
+    .pill-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.row-adjust { background: #FFFBF6; }
+    tbody tr.hidden-row { display: none; }
+
+    .code-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-err { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-warn { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-border); }
+    .badge-info { background: #EEF3F5; color: var(--ink-muted); border: 1px solid var(--border-strong); }
+
+    .num-col {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Simulator */
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sede-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sede-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: var(--font-body);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sede-btn strong { display: block; font-size: 14px; }
+    .sede-btn span { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .sede-btn.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--orange-soft); border-color: var(--orange-border); color: var(--orange); }
+
+    .range-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .km-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .km-input-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+    .km-num-input {
+      width: 92px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .sim-options-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .field-box select, .field-box input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg-card);
+    }
+
+    .sim-result-box {
+      background: var(--bg-card);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sim-result-box.is-free { border-color: var(--green); }
+    .sim-result-box.is-billed { border-color: var(--orange); }
+
+    .big-rms-output {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .big-rms-num {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-box {
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .legs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .leg-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .leg-chip.active-leg {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+    }
+    .leg-chip strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Search & QR Sidebar in Slide 2 */
+    .search-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg-card);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .qr-card {
+      background: var(--bg-card);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .qr-card img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .chat-only-banner {
+      background: var(--orange);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    /* FAQ & Video Slide 6 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body {
+      padding: 0 16px 14px;
+      font-size: 13.5px;
+      color: var(--ink-body);
+      border-top: 1px solid var(--bg-subtle);
+      padding-top: 10px;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0B191C;
+      aspect-ratio: 16 / 9;
+      display: block;
+    }
+    .jump-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .jump-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jump-btn:hover { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+
+    @media (max-width: 1120px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--header-h);
+        bottom: 0;
+        width: var(--rail-w);
+        z-index: 35;
+        box-shadow: var(--shadow-md);
+      }
+      .app-shell.rail-collapsed .sidebar { transform: translateX(-100%); }
+      .main-stage { grid-column: 1; padding: 20px 18px 36px; }
+      .grid-3, .grid-asym, .store-flow, .action-tiles, .action-tiles.cols-3 { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); height: 22px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .legs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="toggleRailBtn" title="Mostrar u ocultar índice lateral" aria-label="Alternar índice">☰</button>
+        <div class="brand-lockup">
+          <img class="logo-sinsa" src="assets/sinsa_logo.png" alt="SINSA" />
+          <div class="brand-divider"></div>
+          <img class="logo-maestros" src="assets/maestros_official_teal.png" alt="MAESTROS — Llevando soluciones a tu hogar" />
+        </div>
+        <span class="training-pill">Capacitación Comercial • Chinandega &amp; Tiendas</span>
+      </div>
+      <div class="topbar-right">
+        <span class="slide-counter" id="slideCounter">1 / 6</span>
+        <button class="nav-arrow-btn" id="prevBtn" type="button">← Anterior</button>
+        <button class="nav-arrow-btn primary" id="nextBtn" type="button">Siguiente →</button>
+        <button class="icon-btn" id="fsBtn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Módulos de presentación">
+      <div>
+        <div class="rail-label">Agenda de Reunión</div>
+        <nav class="nav-list" id="navList">
+          <button class="nav-item active" data-slide="0" type="button">
+            <span class="nav-num">1</span>
+            <div class="nav-text">
+              <strong>Proceso y Reglas Críticas</strong>
+              <span>Enfoque Vendedor y SAC</span>
+            </div>
+          </button>
+          <button class="nav-item" data-slide="1" type="button">
+            <span class="nav-num">2</span>
+            <div class="nav-text">
+              <strong>Códigos RMS &amp; Posventa</strong>
+              <span>10 códigos oficiales y QR Chat</span>
+            </div>
+          </button>
+          <button class="nav-item" data-slide="2" type="button">
+            <span class="nav-num">3</span>
+            <div class="nav-text">
+              <strong>Caso Real Chinandega</strong>
+              <span>Realidad vs. Estándar (72 → 288)</span>
+            </div>
+          </button>
+          <button class="nav-item" data-slide="3" type="button">
+            <span class="nav-num">4</span>
+            <div class="nav-text">
+              <strong>Auditoría de Factura</strong>
+              <span>Detalle claro línea por línea</span>
+            </div>
+          </button>
+          <button class="nav-item" data-slide="4" type="button">
+            <span class="nav-num">5</span>
+            <div class="nav-text">
+              <strong>Simulador Transporte</strong>
+              <span>Práctica en vivo RMS 166452162</span>
+            </div>
+          </button>
+          <button class="nav-item" data-slide="5" type="button">
+            <span class="nav-num">6</span>
+            <div class="nav-text">
+              <strong>Preguntas y Video Oficial</strong>
+              <span>Q&amp;A frecuente + Video 1080p</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <div class="rail-seal-box">
+          <img src="assets/sinsa_seal_official_teal.png" alt="Sello SINSA Aprobado y Certificado" />
+          <div>
+            <strong>Servicio Posventa SINSA</strong>
+            WhatsApp: 7655-9366 (Solo chats)<br />maestros@sinsa.com.ni
+          </div>
+        </div>
+        <div class="kbd-hint">
+          Atajos: <kbd>←</kbd> <kbd>→</kbd> cambiar vista • <kbd>F</kbd> pantalla completa
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <!-- ==================== MÓDULO 1: PROCESO VISUAL Y REGLAS CRÍTICAS ==================== -->
+      <section class="slide-panel active" data-slide="0">
+        <div class="section-head" style="margin-bottom: 16px;">
+          <div>
+            <div class="eyebrow">Módulo 1 • Mapa de Proceso en Tienda (Vendedor y SAC)</div>
+            <h1 class="slide-title">Flujo Operativo de Venta e Instalación A/C</h1>
+            <p class="slide-sub">
+              Recorrido cronológico paso a paso: haz clic en cualquier etapa del flujo para ver sus acciones clave en vivo durante la reunión.
+            </p>
+          </div>
+        </div>
+
+        <!-- VISUAL PROCESS SWIMLANE -->
+        <div class="process-board">
+          <div class="swimlane-head">
+            <span class="swimlane-tag"><span class="lane-dot"></span>Gestión en Tienda SINSA — Vendedor &amp; SAC (Pasos 1 al 4)</span>
+            <span class="swimlane-hint">★ Pasos 1 y 4 = protagonismo principal • Haz clic en cada paso</span>
+          </div>
+
+          <div class="store-flow" id="processFlowNodes">
+            <!-- PASO 1 (HERO) -->
+            <button class="p-node is-hero-green active-step" data-pstep="1" type="button">
+              <div class="p-node-top">
+                <span class="p-step-pill">PASO 1</span>
+                <span class="p-star">★ Protagonista</span>
+              </div>
+              <div class="p-node-head">
+                <span class="p-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </span>
+                <div>
+                  <div class="p-node-title">Venta y Asesoría</div>
+                  <div class="p-node-role">Vendedor en piso</div>
+                </div>
+              </div>
+              <div class="p-chips">
+                <span class="p-chip">LG: M.O. $0</span>
+                <span class="p-chip">Hisense: c/Kit</span>
+                <span class="p-chip">≥36k: Cotizar</span>
+                <span class="p-chip is-check">+ Protector</span>
+              </div>
+            </button>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <!-- PASO 2 (MEDIO) -->
+            <button class="p-node is-mid" data-pstep="2" type="button">
+              <div class="p-node-top">
+                <span class="p-step-pill">PASO 2</span>
+              </div>
+              <div class="p-node-head">
+                <span class="p-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+                </span>
+                <div>
+                  <div class="p-node-title">QR Chatbot</div>
+                  <div class="p-node-role">Vendedor</div>
+                </div>
+              </div>
+              <div class="p-chips">
+                <span class="p-chip">7655-9366</span>
+                <span class="p-chip is-orange">Solo chats</span>
+              </div>
+            </button>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <!-- PASO 3 (MEDIO) -->
+            <button class="p-node is-mid" data-pstep="3" type="button">
+              <div class="p-node-top">
+                <span class="p-step-pill">PASO 3</span>
+              </div>
+              <div class="p-node-head">
+                <span class="p-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <div class="p-node-title">Transporte Km</div>
+                  <div class="p-node-role">Vendedor / SAC</div>
+                </div>
+              </div>
+              <div class="p-chips">
+                <span class="p-chip">4 km / 14 km</span>
+                <span class="p-chip is-orange">×2 ×2</span>
+              </div>
+            </button>
+
+            <div class="flow-arrow" aria-hidden="true">→</div>
+
+            <!-- PASO 4 (HERO) -->
+            <button class="p-node is-hero-teal" data-pstep="4" type="button">
+              <div class="p-node-top">
+                <span class="p-step-pill">PASO 4</span>
+                <span class="p-star">★ Protagonista</span>
+              </div>
+              <div class="p-node-head">
+                <span class="p-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <div>
+                  <div class="p-node-title">Registro SAC</div>
+                  <div class="p-node-role">Vendedor + SAC • Momento 1</div>
+                </div>
+              </div>
+              <div class="p-chips">
+                <span class="p-chip is-check">Equipo ✓</span>
+                <span class="p-chip is-check">Inst. ✓</span>
+                <span class="p-chip is-check">Visita ✓</span>
+                <span class="p-chip is-check">Km ✓</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- LOW PROMINENCE MAESTROS HANDOFF (PASOS 5 Y 6) -->
+          <div class="maestros-handoff">
+            <span class="handoff-label">↳ Continúa MAESTROS:</span>
+            <div class="maestros-pills">
+              <button class="p-low-btn" data-pstep="5" type="button">
+                <span class="p-low-num">PASO 5</span>
+                <div>
+                  <strong>Levantamiento Técnico 2026</strong>
+                  <span>≤ 3 m Básica / &gt; 3 m Especial • Firma = recepción</span>
+                </div>
+              </button>
+              <span style="color:var(--border-strong);font-weight:800;">→</span>
+              <button class="p-low-btn" data-pstep="6" type="button">
+                <span class="p-low-num">PASO 6</span>
+                <div>
+                  <strong>Agenda (Escenarios A / B / C) y Mantenimiento</strong>
+                  <span>A: Con Kit • B: Sin Kit • C: Nueva Cotización • Mant. 3–4m / 6–8m</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE STEP INSPECTOR -->
+        <div class="inspector-card" id="stepInspector">
+          <div class="inspector-head">
+            <div class="inspector-title-wrap">
+              <span class="badge badge-ok" id="inspBadge">PASO 1 • PROTAGONISMO PRINCIPAL</span>
+              <h2 id="inspTitle">Venta, Asesoría y Condiciones Comerciales</h2>
+              <span class="badge badge-info" id="inspRole">Responsable: Vendedor en piso</span>
+            </div>
+            <div class="inspector-nav">
+              <button class="mini-step-btn" id="inspPrevBtn" type="button">← Paso ant.</button>
+              <button class="mini-step-btn" id="inspNextBtn" type="button">Siguiente paso →</button>
+            </div>
+          </div>
+          <div class="action-tiles" id="inspTiles"></div>
+          <div class="golden-rule" id="inspRule"></div>
+        </div>
+
+        <!-- PERMANENT CRITICAL ALERTS STRIP -->
+        <div class="grid-2">
+          <div class="callout is-red" style="padding: 13px 16px;">
+            <div class="callout-icon">🚨</div>
+            <div>
+              <strong>EXCEPCIÓN CHINANDEGA:</strong> Únicamente en Chinandega, MAESTROS <strong>NO ofrece punto eléctrico (130196460)</strong>. Indicarlo desde piso de venta (punto eléctrico en condensadora para LG e Hisense).
+            </div>
+          </div>
+          <div class="callout is-green" style="padding: 13px 16px;">
+            <div class="callout-icon">🔧</div>
+            <div>
+              <strong>BOMBA DE CONDENSADO:</strong> Se define <strong>tras el levantamiento</strong> (no en venta inicial). Consultar <strong>Bodega T49</strong>; con factura SINSA la instalación es <strong>GRATIS</strong>; adquirida fuera de SINSA o en otro comercio → <code>130196443</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 2: CÓDIGOS RMS Y POSVENTA ==================== -->
+      <section class="slide-panel" data-slide="1">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Módulo 2 • Referencia Oficial de Facturación</div>
+            <h1 class="slide-title">Catálogo Oficial de 10 Códigos RMS y Canal Posventa</h1>
+            <p class="slide-sub">
+              Los 10 códigos oficiales de MAESTROS listos para consultar o copiar durante la atención en tienda y SAC.
+            </p>
+          </div>
+          <input type="search" class="search-box" id="rmsSearchInput" placeholder="Buscar código o descripción (ej. bomba, visita, km)..." />
+        </div>
+
+        <div class="grid-asym">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código RMS</th>
+                  <th>Servicio o Producto</th>
+                  <th>Nota Operativa</th>
+                  <th style="text-align:right">Copiar</th>
+                </tr>
+              </thead>
+              <tbody id="rmsTableBody">
+                <tr data-key="instalacion lg promocion valor cero 101026007">
+                  <td><span class="code-pill">101026007</span></td>
+                  <td><strong>Instalación de A/C (Valor $0 en promo LG)</strong></td>
+                  <td><span class="badge badge-ok">Principal</span> Solo mano de obra básica; materiales aparte.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="101026007" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="instalacion hisense kit basico incluido 151529825">
+                  <td><span class="code-pill">151529825</span></td>
+                  <td><strong>Instalación HISENSE con kit básico incluido</strong></td>
+                  <td><span class="badge badge-ok">Principal</span> 12k–24k BTU. No volver a facturar el kit.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="151529825" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="kit basico materiales sinsa 134445013">
+                  <td><span class="code-pill">134445013</span></td>
+                  <td><strong>Kit básico de materiales SINSA</strong></td>
+                  <td><span class="badge badge-ok">Agiliza cita</span> Cuna, sujeción, drenaje e impermeabilización.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="134445013" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="desinstalacion 12000 18000 24000 btu 130196451">
+                  <td><span class="code-pill">130196451</span></td>
+                  <td>Desinstalación exclusiva (12,000, 18,000 y 24,000 BTU)</td>
+                  <td>Exclusivo para desinstalación (no usar código antiguo).</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="130196451" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="instalacion bomba adquirida fuera de sinsa otro comercio 130196443">
+                  <td><span class="code-pill">130196443</span></td>
+                  <td>Instalación bomba adquirida fuera de SINSA</td>
+                  <td>Aplica solo si la bomba fue adquirida en otro comercio.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="130196443" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="bomba condensado manguera 20 pies 110 vac bodega t49 140063054">
+                  <td><span class="code-pill">140063054</span></td>
+                  <td>Bomba condensado manguera 20 pies, 110 VAC</td>
+                  <td>Consultar existencia en Bodega T49 tras levantamiento.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="140063054" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="bomba condensado manguera 20 pies 230 vac bodega t49 140063046">
+                  <td><span class="code-pill">140063046</span></td>
+                  <td>Bomba condensado manguera 20 pies, 230 VAC</td>
+                  <td>Consultar existencia en Bodega T49 tras levantamiento.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="140063046" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="instalacion punto electrico chinandega no aplica 130196460">
+                  <td><span class="code-pill">130196460</span></td>
+                  <td>Instalación de punto eléctrico</td>
+                  <td><span class="badge badge-err">No aplica en Chinandega</span></td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="130196460" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="visita domicilio diagnostico momento 1 101025389 732.40 510.02">
+                  <td><span class="code-pill">101025389</span></td>
+                  <td>Visita a domicilio (diagnóstico)</td>
+                  <td>Incluir en Momento 1. <span class="badge badge-warn">Ajustar a C$ 732.40</span> (en sistema aún sale C$ 510.02).</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="101025389" type="button">Copiar</button></td>
+                </tr>
+                <tr data-key="transporte kilometro unidad km ida vuelta 166452162">
+                  <td><span class="code-pill">166452162</span></td>
+                  <td>Transporte por kilómetro (1 unidad = 1 km)</td>
+                  <td>Fuera de radio: (km × 2) × actividades.</td>
+                  <td style="text-align:right"><button class="copy-btn" data-copy="166452162" type="button">Copiar</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="qr-card">
+            <img src="assets/qr_posventa_circle.png" alt="QR Oficial Servicios Posventa SINSA WhatsApp 7655-9366" />
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--ink);">
+              ¡ESCANEÁ Y CHATEÁ!
+            </div>
+            <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--green);">
+              WhatsApp: 7655-9366
+            </div>
+            <div class="chat-only-banner">
+              💬 SOLO CHATS — NO SE ACEPTAN LLAMADAS
+            </div>
+            <p style="font-size:13px;color:var(--ink-muted);">
+              Canal para consultas, seguimiento, avisos del Escenario B y cotizaciones. No sustituye el registro formal en SAC.
+            </p>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--ink);font-weight:700;background:var(--bg-subtle);padding:7px 14px;border-radius:8px;width:100%;">
+              maestros@sinsa.com.ni
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 3: CASO REAL CHINANDEGA (CONSTRUCTIVO, SIN CULPABILIDAD) ==================== -->
+      <section class="slide-panel" data-slide="2">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Módulo 3 • Aprendizaje con Caso Práctico</div>
+            <h1 class="slide-title">Caso Real: SINSA Chinandega → Comarca El Capulín, El Viejo</h1>
+            <p class="slide-sub">
+              Revisamos nuestro primer ejercicio foráneo en Chinandega para alinear el criterio de cálculo de kilometraje: primero vemos lo que se ingresó inicialmente y luego cómo corresponde aplicarlo según el estándar.
+            </p>
+          </div>
+          <span class="badge badge-warn">Ejercicio práctico • Referencia 72 → 288 unidades</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="compare-box">
+            <span class="badge badge-info">1. Realidad del Primer Ejercicio</span>
+            <h3>Se tomó la distancia sencilla de Google Maps (72 km)</h3>
+            <p>
+              Al cotizar el servicio hacia Comarca El Capulín, El Viejo (<strong>72 km</strong> desde SINSA Chinandega), se colocaron <strong>72 unidades</strong> en el código <code>166452162</code>, correspondientes a un solo trayecto de ida.
+            </p>
+          </div>
+          <div class="compare-box is-std">
+            <span class="badge badge-ok">2. Cómo Corresponde Según el Estándar</span>
+            <h3>Recorrido completo ida y vuelta por las 2 actividades (288 km)</h3>
+            <p>
+              Al superar la geocerca sin cobro de <strong>4 km</strong>, la unidad móvil recorre ida y vuelta en el <strong>levantamiento técnico</strong> (72 + 72 = 144 km) y vuelve a ir y regresar para la <strong>instalación</strong> (72 + 72 = 144 km), sumando <strong>288 unidades</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="route-diagram-wrap">
+          <div class="card-title">Visualización de los 4 Trayectos del Servicio: (72 km ida + 72 km regreso) × 2 actividades = 288 km</div>
+          <svg viewBox="0 0 1120 190" width="100%" height="auto" role="img" aria-label="Diagrama de los 4 trayectos entre SINSA Chinandega y Comarca El Capulín">
+            <rect x="8" y="34" width="240" height="118" rx="14" fill="#ECF6E5" stroke="#368A01" stroke-width="2.5" />
+            <text x="128" y="68" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="800" font-size="16" fill="#003841">TIENDA 13</text>
+            <text x="128" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="700" font-size="15" fill="#368A01">SINSA Chinandega</text>
+            <text x="128" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#254147">Geocerca sin cobro: ≤ 4 km</text>
+            <text x="128" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#5A7178">Supera radio → recorrido total</text>
+
+            <path d="M 258 58 L 856 58" stroke="#003841" stroke-width="3" stroke-dasharray="8 6" />
+            <polygon points="862,58 848,51 848,65" fill="#003841" />
+            <rect x="395" y="16" width="330" height="30" rx="8" fill="#003841" />
+            <text x="560" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12.5" fill="#FFFFFF">1. VISITA TÉCNICA IDA: 72 km (Registrado)</text>
+
+            <path d="M 862 84 L 264 84" stroke="#003841" stroke-width="2.5" stroke-dasharray="6 5" />
+            <polygon points="258,84 272,77 272,91" fill="#003841" />
+            <rect x="395" y="68" width="330" height="26" rx="7" fill="#E9F3F5" stroke="#B4D3D9" />
+            <text x="560" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#003841">2. VISITA TÉCNICA REGRESO: 72 km (A incluir)</text>
+
+            <path d="M 258 116 L 856 116" stroke="#DD6301" stroke-width="2.5" stroke-dasharray="6 5" />
+            <polygon points="862,116 848,109 848,123" fill="#DD6301" />
+            <rect x="395" y="100" width="330" height="26" rx="7" fill="#FFF3E8" stroke="#F8C99E" />
+            <text x="560" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#DD6301">3. INSTALACIÓN IDA: 72 km (A incluir)</text>
+
+            <path d="M 862 146 L 264 146" stroke="#DD6301" stroke-width="2.5" stroke-dasharray="6 5" />
+            <polygon points="258,146 272,139 272,153" fill="#DD6301" />
+            <rect x="395" y="131" width="330" height="26" rx="7" fill="#FFF3E8" stroke="#F8C99E" />
+            <text x="560" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#DD6301">4. INSTALACIÓN REGRESO: 72 km (A incluir)</text>
+
+            <rect x="872" y="34" width="240" height="118" rx="14" fill="#FFF3E8" stroke="#DD6301" stroke-width="2.5" />
+            <text x="992" y="68" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="800" font-size="16" fill="#003841">DESTINO DEL CLIENTE</text>
+            <text x="992" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="700" font-size="15" fill="#DD6301">Comarca El Capulín</text>
+            <text x="992" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#254147">El Viejo, Chinandega</text>
+            <text x="992" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12.5" fill="#003841">Estándar RMS 166452162 = 288</text>
+          </svg>
+          <div class="route-legend">
+            <span class="legend-chip"><span class="dot" style="background:var(--ink)"></span>144 km por visita de levantamiento (ida y vuelta)</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--orange)"></span>144 km por ejecución de instalación (ida y vuelta)</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--green)"></span>Total estándar a digitar en RMS: 288 unidades</span>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="kpi-card is-teal">
+            <div class="kpi-tag">Escenario Inicial (1 Trayecto)</div>
+            <div class="kpi-value">72 unidades</div>
+            <div class="kpi-meta">Subtotal: C$ 1,344.96 • c/IVA: C$ 1,546.70 ($42.24)</div>
+            <p class="kpi-note">Corresponde al 25% del desplazamiento total (solo ida inicial).</p>
+          </div>
+          <div class="kpi-card is-good">
+            <div class="kpi-tag">Estándar Completo (4 Trayectos)</div>
+            <div class="kpi-value">288 unidades</div>
+            <div class="kpi-meta">Subtotal: C$ 5,379.84 • c/IVA: C$ 6,186.82 ($168.95)</div>
+            <p class="kpi-note">72 km × 2 (ida y vuelta) × 2 actividades (visita + instalación).</p>
+          </div>
+          <div class="kpi-card is-warn">
+            <div class="kpi-tag">Diferencia de Cobertura (+3 Trayectos)</div>
+            <div class="kpi-value">+216 km</div>
+            <div class="kpi-meta">Subtotal: C$ 4,034.88 • c/IVA: C$ 4,640.11 ($126.71)</div>
+            <p class="kpi-note">Tarifa referencial en factura: C$ 18.68/km + IVA 15% (TC 36.62).</p>
+          </div>
+        </div>
+
+        <div class="callout is-teal">
+          <div class="callout-icon">💡</div>
+          <div>
+            <strong>Aprendizaje práctico para el equipo:</strong> En destinos alejados (72 km), el transporte completo (<strong>C$ 6,186.82 IVA inc.</strong>) supera el valor de la instalación (<strong>C$ 5,868.88 IVA inc.</strong>).
+            Aplicar la fórmula completa desde la asesoría inicial permite dar al cliente un presupuesto transparente y evitar ajustes posteriores.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 4: AUDITORÍA DE FACTURA ==================== -->
+      <section class="slide-panel" data-slide="3">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Módulo 4 • Desglose Claro de la Factura</div>
+            <h1 class="slide-title">Análisis de Factura FC100010013004000238097</h1>
+            <p class="slide-sub">
+              Separamos claramente los códigos propios del proceso MAESTROS de otros artículos comerciales de tienda que el cliente pudo adquirir en la misma factura.
+            </p>
+          </div>
+        </div>
+
+        <div class="invoice-meta-bar">
+          <div class="meta-pair"><span>Tienda:</span> <strong>13 (SINSA Chinandega)</strong></div>
+          <div class="meta-pair"><span>Fecha:</span> <strong>11/12/2026 08:44</strong></div>
+          <div class="meta-pair"><span>Ticket:</span> <strong>345625</strong></div>
+          <div class="meta-pair"><span>Destino:</span> <strong>Comarca El Capulín, El Viejo</strong></div>
+          <div class="meta-pair"><span>Subtotal:</span> <strong>C$ 8,650.16</strong></div>
+          <div class="meta-pair"><span>IVA 15%:</span> <strong>C$ 1,297.52</strong></div>
+          <div class="meta-pair"><span>Total:</span> <strong>C$ 9,947.68 ($271.63 USD)</strong></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-pills" id="auditFilters">
+            <button class="pill-btn active" data-filter="all" type="button">Todas (7)</button>
+            <button class="pill-btn" data-filter="ok" type="button">✅ Correctos (3)</button>
+            <button class="pill-btn" data-filter="adjust" type="button">Ajuste de Km (1)</button>
+            <button class="pill-btn" data-filter="retail" type="button">Artículos de tienda (3)</button>
+          </div>
+          <span style="font-size:13px;color:var(--ink-muted);">Datos personales del cliente omitidos • IVA 15% • TC C$ 36.62</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Código RMS</th>
+                <th>Descripción en Factura</th>
+                <th style="text-align:right">Cant.</th>
+                <th style="text-align:right">Importe (C$)</th>
+                <th>Clasificación</th>
+                <th>Detalle Operativo</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr data-status="ok">
+                <td><span class="code-pill">151529825</span></td>
+                <td><strong>Servicio de Instalación A/C Hisense con Kit Básico Incluido</strong></td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">5,103.37</td>
+                <td><span class="badge badge-ok">✅ Correcto</span></td>
+                <td>Código oficial correcto para instalación Hisense con kit incluido; no se duplicó el kit básico (134445013).</td>
+              </tr>
+              <tr data-status="ok">
+                <td><span class="code-pill">101025389</span></td>
+                <td><strong>Visita a domicilio en concepto de diagnóstico</strong></td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">
+                  <div style="color:var(--ink-muted);text-decoration:line-through;font-size:12px;">510.02</div>
+                  <div style="color:var(--orange);font-weight:800;">732.40</div>
+                  <div style="font-size:10.5px;color:var(--ink-muted);font-family:var(--font-body);">Oferta vigente</div>
+                </td>
+                <td>
+                  <div style="display:flex;flex-direction:column;align-items:flex-start;gap:5px;">
+                    <span class="badge badge-ok">✅ Código correcto</span>
+                    <span class="badge badge-warn">Precio → C$ 732.40</span>
+                  </div>
+                </td>
+                <td>Cumple el Momento 1 al incluir la visita diagnóstica. <strong>Actualización de valor:</strong> en el sistema aún aparece C$ 510.02, pero la oferta vigente es de <strong>C$ 732.40</strong>; al ingresar este código <strong>se debe cambiar el precio manualmente a C$ 732.40</strong>.</td>
+              </tr>
+              <tr data-status="adjust" class="row-adjust">
+                <td><span class="code-pill">166452162</span></td>
+                <td><strong>Tarifa de transporte por kilómetro</strong> (C$ 18.68/km)</td>
+                <td class="num-col"><strong>72 Unis</strong></td>
+                <td class="num-col"><strong>1,344.96</strong></td>
+                <td><span class="badge badge-warn">Ajustar (72 → 288)</span></td>
+                <td>Se ingresó solo 1 ida (72). Conforme al estándar, corresponde <strong>288 unidades</strong> (72 × 2 × 2 = C$ 5,379.84 + IVA). Diferencia: +216 km (C$ 4,640.11 IVA inc. / $126.71 USD).</td>
+              </tr>
+              <tr data-status="ok">
+                <td><span class="code-pill">100929183</span></td>
+                <td><strong>Protector para A/C Avtek 220VAC 30AMP Bornera</strong></td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">1,303.48</td>
+                <td><span class="badge badge-ok">✅ Correcto</span></td>
+                <td>Excelente recomendación en venta inicial; su instalación es gratis mostrando factura SINSA al instalar el A/C (confirmar compatibilidad 220V).</td>
+              </tr>
+              <tr data-status="retail">
+                <td><span class="code-pill">153334992</span></td>
+                <td>Perno de expansión 6 pzs 3/8x3-3/4 Fiero</td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">95.04</td>
+                <td><span class="badge badge-info">Artículo de tienda (No MAESTROS)</span></td>
+                <td>Artículo comercial ajeno al catálogo RMS de MAESTROS (posible compra independiente del cliente).</td>
+              </tr>
+              <tr data-status="retail">
+                <td><span class="code-pill">146317932</span></td>
+                <td>Jgo espiches c/tornillo 1/4" 20 pzas y 1 broca Fiero</td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">74.29</td>
+                <td><span class="badge badge-info">Artículo de tienda (No MAESTROS)</span></td>
+                <td>Artículo comercial ajeno al catálogo RMS de MAESTROS (posible compra independiente del cliente).</td>
+              </tr>
+              <tr data-status="retail">
+                <td><span class="code-pill">127442666</span></td>
+                <td>Juego de brocas p/concreto 6 piezas Truper</td>
+                <td class="num-col">1 Uni</td>
+                <td class="num-col">219.00</td>
+                <td><span class="badge badge-info">Artículo de tienda (No MAESTROS)</span></td>
+                <td>Artículo comercial ajeno al catálogo RMS de MAESTROS (posible compra independiente del cliente; recordar que el técnico porta sus propias herramientas).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout is-teal">
+            <div class="callout-icon">🧾</div>
+            <div>
+              <strong>Validación complementaria en SAC:</strong> Esta factura respalda los servicios y accesorios; en SAC se vincula junto con la <strong>factura del equipo A/C</strong> para completar el formulario hacia <code>maestros@sinsa.com.ni</code> y entregar el QR de WhatsApp (solo chats).
+            </div>
+          </div>
+          <div class="callout is-red">
+            <div class="callout-icon">⚡</div>
+            <div>
+              <strong>Verificación en Chinandega:</strong> Al incluir protector de voltaje tipo bornera 220V, confirmar con el cliente que cuenta con su <strong>punto eléctrico en la unidad condensadora</strong>, recordando que en Chinandega MAESTROS no ofrece punto eléctrico (<code>130196460</code>).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 5: SIMULADOR TRANSPORTE ==================== -->
+      <section class="slide-panel" data-slide="4">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Módulo 5 • Herramienta Interactiva para Práctica</div>
+            <h1 class="slide-title">Simulador en Vivo de Tarifa de Transporte (RMS 166452162)</h1>
+            <p class="slide-sub">
+              Úsalo durante la reunión para resolver preguntas en vivo: compara Managua (14 km) vs. Chinandega (4 km) y visualiza los 4 trayectos.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-asym">
+          <div class="card sim-controls">
+            <div>
+              <div class="rail-label" style="padding:0 0 8px;">1. Seleccionar Tienda / Cobertura</div>
+              <div class="sede-toggle">
+                <button class="sede-btn active" data-sede="chinandega" data-free="4" type="button">
+                  <strong>SINSA Chinandega</strong>
+                  <span>Geocerca sin cobro: hasta 4 km</span>
+                </button>
+                <button class="sede-btn" data-sede="managua" data-free="14" type="button">
+                  <strong>SINSA Managua</strong>
+                  <span>Radio sin cobro: hasta 14 km</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="rail-label" style="padding:0 0 8px;">2. Ejemplos Rápidos de Capacitación</div>
+              <div class="quick-presets">
+                <button class="preset-btn" data-sede="chinandega" data-km="3" data-act="2" type="button">Chinandega 3 km (→ 0)</button>
+                <button class="preset-btn" data-sede="managua" data-km="10" data-act="2" type="button">Managua 10 km (→ 0)</button>
+                <button class="preset-btn" data-sede="managua" data-km="20" data-act="2" type="button">Ejemplo Video 20 km (→ 80)</button>
+                <button class="preset-btn" data-sede="chinandega" data-km="72" data-act="2" type="button">El Capulín 72 km (→ 288)</button>
+              </div>
+            </div>
+
+            <div class="range-group">
+              <label for="simKmRange">
+                <span>3. Distancia Google Maps (Solo Ida desde Tienda)</span>
+                <span style="font-family:var(--font-mono);color:var(--orange);" id="simKmLabel">72 km</span>
+              </label>
+              <div class="km-input-wrap">
+                <input type="range" id="simKmRange" min="0" max="150" step="1" value="72" />
+                <input type="number" class="km-num-input" id="simKmInput" min="0" max="300" step="1" value="72" />
+              </div>
+            </div>
+
+            <div class="sim-options-row">
+              <div class="field-box">
+                <label for="simActivities">4. Actividades a Facturar</label>
+                <select id="simActivities">
+                  <option value="2" selected>Visita + Instalación (× 2 actividades)</option>
+                  <option value="1">Solo 1 actividad (Visita o Instalación)</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="simUnitPrice">Tarifa ref. C$/km sin IVA (opcional)</label>
+                <input type="number" id="simUnitPrice" min="0" step="0.01" value="18.68" />
+              </div>
+            </div>
+
+            <div class="callout is-teal" style="padding:12px 14px;font-size:13px;">
+              <div class="callout-icon">📌</div>
+              <div>
+                <strong>Regla clave:</strong> Si la distancia supera el radio sin cobro (4 km Chinandega / 14 km Managua),
+                <strong>NO se restan los kilómetros gratuitos</strong>; se factura el recorrido completo de ida y vuelta por cada actividad.
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-result-box is-billed" id="simResultBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="code-pill">RMS 166452162 • 1 Unidad = 1 km</span>
+              <span class="badge badge-warn" id="simStatusBadge">Fuera de geocerca (se cobra completo)</span>
+            </div>
+
+            <div class="big-rms-output">
+              <div>
+                <div class="kpi-tag">Cantidad Total a Digitar en RMS</div>
+                <div class="big-rms-num" id="simTotalUnits">288</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="kpi-tag">Estimado Referencial</div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--ink);" id="simTotalCordobas">C$ 6,186.82</div>
+                <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);" id="simTotalBreakdown">Subt: C$ 5,379.84 + IVA • $168.95 USD</div>
+              </div>
+            </div>
+
+            <div class="formula-box" id="simFormulaBox">
+              (72 km ida + 72 km regreso) × 2 actividades = 288 unidades
+            </div>
+
+            <div class="legs-grid" id="simLegsGrid">
+              <div class="leg-chip active-leg"><span>1. Visita Ida</span><strong id="leg1">72 km</strong></div>
+              <div class="leg-chip active-leg"><span>2. Visita Vuelta</span><strong id="leg2">72 km</strong></div>
+              <div class="leg-chip active-leg"><span>3. Inst. Ida</span><strong id="leg3">72 km</strong></div>
+              <div class="leg-chip active-leg"><span>4. Inst. Vuelta</span><strong id="leg4">72 km</strong></div>
+            </div>
+
+            <div class="callout is-orange" id="simHighAlert" style="padding:12px 14px;font-size:13px;">
+              <div class="callout-icon">⚠️</div>
+              <div>
+                <strong>Distancia alta:</strong> El transporte estimado supera C$ 5,000. Confirmar monto total con el cliente antes de emitir factura.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 6: Q&A Y VIDEO OFICIAL ==================== -->
+      <section class="slide-panel" data-slide="5">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Módulo 6 • Cierre de Dudas en Reunión</div>
+            <h1 class="slide-title">Preguntas Frecuentes y Video Oficial de Capacitación</h1>
+            <p class="slide-sub">
+              Respuestas listas para las consultas más comunes en tienda y reproductor integrado con saltos directos por tema.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-asym">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>1. En Chinandega, si el cliente está a 72 km, ¿se restan los 4 km de la geocerca?</summary>
+              <div class="faq-body">
+                <strong>No.</strong> Los 4 km en Chinandega (y 14 km en Managua) aplican como exoneración total cuando el domicilio está dentro de ese radio. Si excede el radio, se factura el <strong>recorrido completo</strong> de ida y vuelta por cada actividad: (72 + 72) × 2 = <strong>288 km</strong>.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>2. ¿Por qué se multiplica la distancia por 2 (ida y vuelta) y luego por 2 (actividades)?</summary>
+              <div class="faq-body">
+                Porque MAESTROS realiza <strong>dos movilizaciones completas</strong> hasta el domicilio: primero va y regresa para el <strong>levantamiento técnico</strong> (144 km) y luego vuelve a ir y regresar para ejecutar la <strong>instalación</strong> (144 km).
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>3. ¿Qué pasa si en Chinandega el cliente necesita instalar punto eléctrico?</summary>
+              <div class="faq-body">
+                Únicamente en la operación de <strong>Chinandega</strong>, MAESTROS <strong>no ofrece el servicio de punto eléctrico (130196460)</strong>. El vendedor debe indicarle al cliente desde piso de venta que debe tener listo su punto eléctrico en la unidad condensadora (para LG e Hisense).
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>4. ¿Qué materiales incluye el servicio Hisense 151529825?</summary>
+              <div class="faq-body">
+                El servicio <code>151529825</code> ya incluye el Kit Básico completo (base/cuna, sujeción, drenaje e impermeabilización), y el técnico de MAESTROS porta sus propias herramientas y brocas. Cualquier artículo de ferretería adicional en la factura corresponde únicamente a compras independientes del cliente o adicionales aprobados tras el levantamiento.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>5. ¿Cuándo se ofrece la bomba de condensado y cuándo es gratis su instalación?</summary>
+              <div class="faq-body">
+                Se define <strong>hasta después del levantamiento técnico</strong> (no en la venta inicial del aire). Si se requiere y el cliente desea comprarla en SINSA (110 o 230 VAC), se consulta primero existencia en <strong>Bodega T49</strong>. Mostrando su factura de SINSA al instalar el A/C, la instalación es gratis; si fue adquirida fuera de SINSA o en otro comercio, aplica el código <code>130196443</code>.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>6. ¿Cómo funciona la facturación en Momento 1 y Momento 2?</summary>
+              <div class="faq-body">
+                En <strong>Momento 1 (tienda)</strong> se factura equipo + instalación + visita diagnóstica (<code>101025389</code>) + transporte si aplica fuera de radio. Si el levantamiento determina instalación especial (&gt;3 m o adicionales), en <strong>Momento 2</strong> se cotiza como una nueva oferta (instalación cobrada + adicionales) para autorización del cliente por cualquier canal habilitado.
+              </div>
+            </details>
+          </div>
+
+          <div class="card video-card">
+            <div class="card-title">Video Tutorial Oficial (Full HD 1080p • 06:02)</div>
+            <video id="trainingVideo" controls preload="metadata" playsinline src="Video%20Proceso%20Instalacion%20AC%20MAESTROS%20SINSA.mp4"></video>
+            <div class="jump-btns">
+              <button class="jump-btn" data-jump="13.23" type="button">00:13 Venta &amp; BTU</button>
+              <button class="jump-btn" data-jump="114.52" type="button">01:55 Transporte Km</button>
+              <button class="jump-btn" data-jump="193.62" type="button">03:14 Chinandega / Eléctrico</button>
+              <button class="jump-btn" data-jump="224.22" type="button">03:44 3 Escenarios</button>
+              <button class="jump-btn" data-jump="271.18" type="button">04:31 Códigos y Bomba</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById("appShell");
+      const slides = Array.from(document.querySelectorAll(".slide-panel"));
+      const navItems = Array.from(document.querySelectorAll(".nav-item"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const counter = document.getElementById("slideCounter");
+      const toggleRailBtn = document.getElementById("toggleRailBtn");
+      const fsBtn = document.getElementById("fsBtn");
+      let activeIdx = 0;
+
+      function goToSlide(idx) {
+        activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === activeIdx));
+        navItems.forEach((n, i) => n.classList.toggle("active", i === activeIdx));
+        counter.textContent = `${activeIdx + 1} / ${slides.length}`;
+        prevBtn.disabled = activeIdx === 0;
+        nextBtn.disabled = activeIdx === slides.length - 1;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navItems.forEach((btn) => {
+        btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slide)));
+      });
+      prevBtn.addEventListener("click", () => goToSlide(activeIdx - 1));
+      nextBtn.addEventListener("click", () => goToSlide(activeIdx + 1));
+      toggleRailBtn.addEventListener("click", () => shell.classList.toggle("rail-collapsed"));
+
+      fsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.key === "ArrowRight") goToSlide(activeIdx + 1);
+        else if (e.key === "ArrowLeft") goToSlide(activeIdx - 1);
+        else if (e.key.toLowerCase() === "f") fsBtn.click();
+      });
+
+      // Slide 4: Audit table filters
+      const auditBtns = Array.from(document.querySelectorAll("#auditFilters .pill-btn"));
+      const auditRows = Array.from(document.querySelectorAll("#auditTableBody tr"));
+      auditBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          auditBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          auditRows.forEach((row) => {
+            row.classList.toggle("hidden-row", f !== "all" && row.dataset.status !== f);
+          });
+        });
+      });
+
+      // Slide 5: Interactive Transport Simulator
+      const sedeBtns = Array.from(document.querySelectorAll(".sede-btn"));
+      const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+      const kmRange = document.getElementById("simKmRange");
+      const kmInput = document.getElementById("simKmInput");
+      const kmLabel = document.getElementById("simKmLabel");
+      const actSel = document.getElementById("simActivities");
+      const priceInput = document.getElementById("simUnitPrice");
+      const resBox = document.getElementById("simResultBox");
+      const badge = document.getElementById("simStatusBadge");
+      const totalUnitsEl = document.getElementById("simTotalUnits");
+      const totalCordobasEl = document.getElementById("simTotalCordobas");
+      const totalBreakdownEl = document.getElementById("simTotalBreakdown");
+      const formulaBox = document.getElementById("simFormulaBox");
+      const highAlert = document.getElementById("simHighAlert");
+      const legEls = [
+        document.getElementById("leg1"),
+        document.getElementById("leg2"),
+        document.getElementById("leg3"),
+        document.getElementById("leg4")
+      ];
+
+      let currentSede = "chinandega";
+      let freeRadius = 4;
+
+      function fmtMoney(n) {
+        return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateSimulator() {
+        const km = Math.max(0, Number(kmInput.value) || 0);
+        const acts = Number(actSel.value) || 2;
+        const unitPrice = Math.max(0, Number(priceInput.value) || 0);
+        kmLabel.textContent = `${km} km`;
+
+        const isFree = km <= freeRadius;
+        const billUnits = isFree ? 0 : km * 2 * acts;
+        const subtotal = billUnits * unitPrice;
+        const totalIva = subtotal * 1.15;
+        const totalUsd = totalIva / 36.62;
+
+        totalUnitsEl.textContent = String(billUnits);
+        totalCordobasEl.textContent = `C$ ${fmtMoney(totalIva)}`;
+        totalBreakdownEl.textContent = `Subt: C$ ${fmtMoney(subtotal)} + IVA 15% • $${fmtMoney(totalUsd)} USD`;
+
+        resBox.classList.toggle("is-free", isFree);
+        resBox.classList.toggle("is-billed", !isFree);
+
+        if (isFree) {
+          badge.className = "badge badge-ok";
+          badge.textContent = `Dentro del radio (≤ ${freeRadius} km) — SIN COBRO`;
+          formulaBox.textContent = `${km} km ≤ ${freeRadius} km (${currentSede === "chinandega" ? "Chinandega" : "Managua"}) → 0 unidades facturables`;
+        } else {
+          badge.className = "badge badge-warn";
+          badge.textContent = `Fuera de radio (> ${freeRadius} km) — Se cobra recorrido completo`;
+          formulaBox.textContent = `(${km} km ida + ${km} km regreso) × ${acts} ${acts === 2 ? "actividades" : "actividad"} = ${billUnits} unidades en RMS 166452162`;
+        }
+
+        const legVal = isFree ? "0 km" : `${km} km`;
+        legEls.forEach((el, idx) => {
+          const active = !isFree && (acts === 2 || idx < 2);
+          el.textContent = active ? legVal : "0 km";
+          el.parentElement.classList.toggle("active-leg", active);
+        });
+
+        highAlert.style.display = (!isFree && totalIva >= 5000) ? "flex" : "none";
+      }
+
+      function setSede(sede) {
+        currentSede = sede;
+        freeRadius = sede === "chinandega" ? 4 : 14;
+        sedeBtns.forEach((b) => b.classList.toggle("active", b.dataset.sede === sede));
+        updateSimulator();
+      }
+
+      sedeBtns.forEach((b) => b.addEventListener("click", () => setSede(b.dataset.sede)));
+      presetBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          kmRange.value = Math.min(150, Number(b.dataset.km));
+          kmInput.value = b.dataset.km;
+          actSel.value = b.dataset.act;
+          setSede(b.dataset.sede);
+        });
+      });
+
+      kmRange.addEventListener("input", () => {
+        kmInput.value = kmRange.value;
+        updateSimulator();
+      });
+      kmInput.addEventListener("input", () => {
+        kmRange.value = Math.min(150, Math.max(0, Number(kmInput.value) || 0));
+        updateSimulator();
+      });
+      actSel.addEventListener("change", updateSimulator);
+      priceInput.addEventListener("input", updateSimulator);
+
+      // Slide 2: RMS search + copy buttons
+      const rmsSearch = document.getElementById("rmsSearchInput");
+      const rmsRows = Array.from(document.querySelectorAll("#rmsTableBody tr"));
+      rmsSearch.addEventListener("input", () => {
+        const q = rmsSearch.value.trim().toLowerCase();
+        rmsRows.forEach((row) => {
+          const text = (row.textContent + " " + (row.dataset.key || "")).toLowerCase();
+          row.classList.toggle("hidden-row", q && !text.includes(q));
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.copy;
+          if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+          const prev = btn.textContent;
+          btn.textContent = "✓ Copiado";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+
+      // Slide 6: Video jumps (metadata-safe + HTTP Range supported)
+      const videoEl = document.getElementById("trainingVideo");
+      function seekAndPlay(sec) {
+        const doSeek = () => {
+          try { videoEl.currentTime = sec; } catch (_) {}
+          videoEl.play().catch(() => {});
+        };
+        if (videoEl.readyState >= 1) {
+          doSeek();
+        } else {
+          videoEl.addEventListener("loadedmetadata", doSeek, { once: true });
+          videoEl.load();
+        }
+      }
+      document.querySelectorAll(".jump-btn").forEach((btn) => {
+        btn.addEventListener("click", () => seekAndPlay(Number(btn.dataset.jump) || 0));
+      });
+
+      // Slide 1: Interactive Process Step Inspector (Steps 1..6)
+      const PROCESS_STEPS = {
+        1: {
+          badge: "PASO 1 • PROTAGONISMO PRINCIPAL",
+          badgeCls: "badge-ok",
+          title: "Venta, Asesoría y Condiciones Comerciales",
+          role: "Responsable: Vendedor en piso",
+          cols: 4,
+          tiles: [
+            { ico: "🟢", title: "LG (12k / 18k / 24k BTU)", body: "En promoción, solo mano de obra básica en valor $0 (<code>101026007</code>). Materiales aparte; recomendar Kit <code>134445013</code>." },
+            { ico: "🟠", title: "Hisense (12k / 18k / 24k BTU)", body: "Servicio <code>151529825</code> con tarifa uniforme y <strong>Kit Básico incluido</strong>. No volver a facturar el kit." },
+            { ico: "📋", title: "≥ 36,000 BTU (Toda marca)", body: "Arriba de 24,000 BTU cambia la tarifa estándar y se gestiona mediante <strong>cotización</strong>." },
+            { ico: "⚡", title: "Protector de Voltaje", body: "Recomendarlo al vender el A/C. Presentando factura SINSA al instalar el equipo, su instalación es <strong>gratis</strong>." }
+          ],
+          ruleCls: "",
+          rule: "<strong>Regla de oro:</strong> Nunca decir «instalación todo gratis» en LG; aclarar siempre que el cliente requiere visita de levantamiento técnico."
+        },
+        2: {
+          badge: "PASO 2 • APOYO DIGITAL",
+          badgeCls: "badge-warn",
+          title: "Conexión Digital con QR Chatbot Posventa",
+          role: "Responsable: Vendedor",
+          cols: 3,
+          tiles: [
+            { ico: "📱", title: "Mostrar QR Oficial", body: "Facilitar al cliente el QR de Servicios Posventa para iniciar conversación por WhatsApp al <code>7655-9366</code>." },
+            { ico: "💬", title: "Solo Chats (No Llamadas)", body: "Indicar enfáticamente que el canal atiende <strong>únicamente por chat</strong>; no se aceptan llamadas por ese número." },
+            { ico: "🔎", title: "Usos del Canal", body: "Consultas, seguimiento de orden, avisos de materiales listos (Escenario B) y solicitudes de cotización." }
+          ],
+          ruleCls: "is-orange",
+          rule: "<strong>Regla de oro:</strong> La conexión por WhatsApp agiliza la comunicación, pero <strong>NO sustituye el registro formal en SAC</strong>."
+        },
+        3: {
+          badge: "PASO 3 • VALIDACIÓN DE DISTANCIA",
+          badgeCls: "badge-warn",
+          title: "Cálculo y Facturación de Transporte (Km)",
+          role: "Responsable: Vendedor (con apoyo SAC)",
+          cols: 3,
+          tiles: [
+            { ico: "📍", title: "Radios sin Cobro", body: "<strong>SINSA Chinandega:</strong> geocerca hasta <strong>4 km</strong>. <strong>Managua:</strong> radio hasta <strong>14 km</strong> sin tarifa de transporte." },
+            { ico: "🚐", title: "Fuera de Radio: ×2 ×2", body: "Al superar el radio se cobra recorrido completo en <code>166452162</code>: <strong>(km ida + km regreso) × 2 actividades</strong>." },
+            { ico: "🔢", title: "1 Unidad = 1 Kilómetro", body: "Ejemplo El Capulín (72 km): 72 × 2 = 144 km por visita + 144 km por instalación = <strong>288 unidades</strong>." }
+          ],
+          ruleCls: "is-orange",
+          rule: "<strong>Regla de oro:</strong> No se restan los 4 km (ni 14 km) cuando el domicilio supera la geocerca; se factura el recorrido completo."
+        },
+        4: {
+          badge: "PASO 4 • PROTAGONISMO PRINCIPAL (MOMENTO 1)",
+          badgeCls: "badge-ok",
+          title: "Registro Formal y Validación de Factura en SAC",
+          role: "Responsable: Vendedor + Personal SAC",
+          cols: 4,
+          tiles: [
+            { ico: "🤝", title: "Acompañamiento a SAC", body: "El vendedor acompaña al cliente al módulo SAC para formalizar la solicitud inmediatamente tras la venta." },
+            { ico: "🧾", title: "Validar Factura (Momento 1)", body: "Confirmar <strong>Equipo + Instalación</strong> (aun valor $0 promo LG) + <strong>Visita</strong> (<code>101025389</code>) + <strong>Transporte</strong> si aplica." },
+            { ico: "📝", title: "Datos Obligatorios", body: "Registrar nombre completo, dirección exacta con referencias, teléfono activo y número(s) de factura." },
+            { ico: "✉️", title: "Envío Automático", body: "El formulario digital de SAC dispara automáticamente el correo de solicitud a <code>maestros@sinsa.com.ni</code>." }
+          ],
+          ruleCls: "is-teal",
+          rule: "<strong>Regla de oro:</strong> Sin el código de instalación y visita verificados en factura + formulario SAC enviado, MAESTROS no puede programar el levantamiento."
+        },
+        5: {
+          badge: "PASO 5 • CONTINUIDAD MAESTROS",
+          badgeCls: "badge-info",
+          title: "Levantamiento Técnico Domiciliar 2026",
+          role: "Responsable: Técnico MAESTROS",
+          cols: 3,
+          tiles: [
+            { ico: "📐", title: "Evaluación en Sitio", body: "Dimensiones vs. capacidad, ubicaciones, distancia entre unidades, voltaje, circuito exclusivo, superficie y drenaje." },
+            { ico: "🔌", title: "Punto Eléctrico", body: "En LG e Hisense debe ubicarse en la <strong>unidad condensadora</strong>. (En Chinandega MAESTROS no ofrece punto eléctrico)." },
+            { ico: "📄", title: "Formato Físico 2026", body: "Define si es <strong>Básica (≤ 3 m)</strong> o <strong>Especial (&gt; 3 m)</strong>. La firma del cliente confirma recepción, no aceptación de compra." }
+          ],
+          ruleCls: "is-teal",
+          rule: "<strong>Referencia operativa:</strong> Aquí también se identifica si el domicilio requiere bomba de condensado (110/230 VAC) para consultar Bodega T49."
+        },
+        6: {
+          badge: "PASO 6 • CONTINUIDAD MAESTROS",
+          badgeCls: "badge-info",
+          title: "3 Escenarios de Agenda y Mantenimiento",
+          role: "Responsable: Coordinación MAESTROS",
+          cols: 3,
+          tiles: [
+            { ico: "🟢", title: "Escenario A (Con Kit)", body: "Compró Kit SINSA o servicio Hisense: al validar instalación básica, queda <strong>listo para agendar más rápido</strong>." },
+            { ico: "🟠", title: "Escenario B (Sin Kit)", body: "Adquiere materiales aparte según formato y avisa <strong>solo por chat WhatsApp 7655-9366</strong> cuando esté listo." },
+            { ico: "🔵", title: "Escenario C (Especial)", body: "Ya no va mano de obra gratis: servicio cobrado + adicionales → <strong>nueva cotización</strong> para autorización (Momento 2)." }
+          ],
+          ruleCls: "",
+          rule: "<strong>Cuidado posterior:</strong> Recomendar mantenimiento preventivo cada <strong>3 a 4 meses</strong> y general cada <strong>6 a 8 meses</strong>."
+        }
+      };
+
+      const pStepBtns = Array.from(document.querySelectorAll("[data-pstep]"));
+      const inspBadge = document.getElementById("inspBadge");
+      const inspTitle = document.getElementById("inspTitle");
+      const inspRole = document.getElementById("inspRole");
+      const inspTiles = document.getElementById("inspTiles");
+      const inspRule = document.getElementById("inspRule");
+      const inspPrevBtn = document.getElementById("inspPrevBtn");
+      const inspNextBtn = document.getElementById("inspNextBtn");
+      let activePStep = 1;
+
+      function selectProcessStep(stepNum) {
+        activePStep = Math.max(1, Math.min(6, Number(stepNum) || 1));
+        const cfg = PROCESS_STEPS[activePStep];
+        pStepBtns.forEach((b) => b.classList.toggle("active-step", Number(b.dataset.pstep) === activePStep));
+        inspBadge.className = `badge ${cfg.badgeCls}`;
+        inspBadge.textContent = cfg.badge;
+        inspTitle.textContent = cfg.title;
+        inspRole.textContent = cfg.role;
+        inspTiles.className = `action-tiles${cfg.cols === 3 ? " cols-3" : ""}`;
+        inspTiles.innerHTML = cfg.tiles.map((t) =>
+          `<div class="action-tile"><div class="at-top"><span class="at-ico">${t.ico}</span><strong>${t.title}</strong></div><p>${t.body}</p></div>`
+        ).join("");
+        inspRule.className = `golden-rule${cfg.ruleCls ? " " + cfg.ruleCls : ""}`;
+        inspRule.innerHTML = `<span>★</span><div>${cfg.rule}</div>`;
+        inspPrevBtn.disabled = activePStep === 1;
+        inspNextBtn.disabled = activePStep === 6;
+      }
+
+      pStepBtns.forEach((b) => b.addEventListener("click", () => selectProcessStep(b.dataset.pstep)));
+      inspPrevBtn.addEventListener("click", () => selectProcessStep(activePStep - 1));
+      inspNextBtn.addEventListener("click", () => selectProcessStep(activePStep + 1));
+
+      goToSlide(0);
+      selectProcessStep(1);
+      updateSimulator();
+    })();
+  </script>
+</body>
+</html>
